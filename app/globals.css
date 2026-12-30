@@ -1,26 +1,83 @@
 @import "tailwindcss";
 
+/* Телефон боком: экран низкий, закреплённая шапка заняла бы его шестую часть. */
+@custom-variant short (@media (max-height: 500px));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --canvas: #f4f7f6;
+  --surface: #ffffff;
+  --sunken: #eaf0ee;
+  --ink: #13231f;
+  --muted: #51645e;
+  --line: #d6e0dd;
+  --accent: #0b6155;
+  --on-accent: #ffffff;
+  --accent-soft: #dcedea;
+  --warn: #8a5200;
+  --warn-soft: #f9ecd4;
+  --bad: #a3302a;
+  --bad-soft: #f9e4e1;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #0f1816;
+  --surface: #16221f;
+  --sunken: #1d2c28;
+  --ink: #e4eeeb;
+  --muted: #9bb0aa;
+  --line: #2b3d38;
+  --accent: #5cc2ae;
+  --on-accent: #06211c;
+  --accent-soft: #1a3a34;
+  --warn: #e5b262;
+  --warn-soft: #3a2d14;
+  --bad: #f0958c;
+  --bad-soft: #40211e;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --font-sans: var(--font-golos), system-ui, sans-serif;
+  --font-mono: var(--font-code), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  /* На больших мониторах всё растёт вместе: текст, отступы и ширина страниц. */
+  @media (min-width: 1920px) { html { font-size: 112.5%; } }
+  @media (min-width: 2400px) { html { font-size: 131.25%; } }
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-golos), system-ui, sans-serif;
+    font-size: 0.9375rem;
+    line-height: 1.55;
   }
+  button:not(:disabled), summary, select, label:has(input[type="checkbox"], input[type="radio"]) { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  h1, h2, h3 { text-wrap: balance; }
+  pre { font-variant-ligatures: none; }
+  summary::-webkit-details-marker { display: none; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* iPhone и iPad приближают страницу, если текст в поле мельче 16px. */
+@media (pointer: coarse) {
+  .cm-editor { font-size: 16px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
