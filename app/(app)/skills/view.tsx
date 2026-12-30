@@ -4,7 +4,7 @@ import { ChevronDown } from "lucide-react";
 import { Bar, ButtonLink, PageHead, Panel, Tag, Wait } from "@/components/ui";
 import { useApi } from "@/lib/api";
 import { shortDate } from "@/lib/format";
-import { MIN_SCORES, practiceHref, SKILL_GROUPS, SKILLS } from "@/lib/skills";
+import { MIN_SCORES, practiceHref, SKILL_GROUPS, SKILLS, toNextLevel } from "@/lib/skills";
 import type { Progress, Topic } from "@/lib/types";
 
 export function SkillsView() {
@@ -25,6 +25,7 @@ export function SkillsView() {
               {SKILLS.filter((s) => s.group === group).map((skill) => {
                 const s = stats.find((x) => x.id === skill.id)!;
                 const href = practiceHref(skill.id, available);
+                const next = s.percent === null ? null : toNextLevel(s.percent);
                 return (
                   <li key={skill.id}>
                     <details className="group">
@@ -33,6 +34,7 @@ export function SkillsView() {
                         <span className="max-sm:hidden">{s.percent !== null && <Bar value={s.percent} label={skill.name} />}</span>
                         <span className="text-right text-sm tabular-nums">
                           {s.percent === null ? <span className="text-muted">Нет данных</span> : <><b className="font-semibold">{s.percent}%</b> <span className="text-muted">{s.level}</span></>}
+                          {next && <span className="block whitespace-nowrap text-muted">до {next.level} {next.left}%</span>}
                         </span>
                         <ChevronDown size={18} className="text-muted transition-transform group-open:rotate-180" aria-hidden />
                       </summary>

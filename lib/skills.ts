@@ -44,6 +44,12 @@ export const LEVELS = ["Beginner", "Basic", "Intermediate", "Good", "Advanced"];
 /** Уровень по баллу 0–100: каждые 20 баллов следующий. */
 export const levelOf = (value: number) => LEVELS[Math.max(0, Math.ceil(value / 20) - 1)];
 
+/** Следующий уровень и сколько процентов до него. Уровни начинаются с 21, 41, 61 и 81%. На высшем уровне null. */
+export function toNextLevel(percent: number): { level: string; left: number } | null {
+  const next = LEVELS.indexOf(levelOf(percent)) + 1;
+  return next < LEVELS.length ? { level: LEVELS[next], left: next * 20 + 1 - percent } : null;
+}
+
 /** Где тренировать навык. null: заданий по нему пока нет. */
 export const practiceHref = (skill: string, topics: { topic: string }[]) =>
   skill === "algorithms" ? "/challenges" : topics.some((t) => t.topic === skill) ? `/knowledge/${skill}` : null;
