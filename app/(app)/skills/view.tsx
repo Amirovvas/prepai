@@ -29,12 +29,12 @@ export function SkillsView() {
                 return (
                   <li key={skill.id}>
                     <details className="group">
-                      <summary className="grid min-h-12 list-none grid-cols-[minmax(0,1fr)_auto_1.25rem] items-center gap-x-4 py-2 sm:grid-cols-[11rem_minmax(0,1fr)_8.5rem_1.25rem]">
+                      <summary className="grid min-h-12 list-none grid-cols-[minmax(min-content,1fr)_auto_1.25rem] items-center gap-x-4 py-2 max-[22rem]:gap-x-2 sm:grid-cols-[11rem_minmax(0,1fr)_9.5rem_1.25rem]">
                         <span className={s.percent === null ? "text-muted" : "font-medium"}>{skill.name}</span>
                         <span className="max-sm:hidden">{s.percent !== null && <Bar value={s.percent} label={skill.name} />}</span>
                         <span className="text-right text-sm tabular-nums">
                           {s.percent === null ? <span className="text-muted">Нет данных</span> : <><b className="font-semibold">{s.percent}%</b> <span className="text-muted">{s.level}</span></>}
-                          {next && <span className="block whitespace-nowrap text-muted">до {next.level} {next.left}%</span>}
+                          {next && <span className="block text-muted sm:whitespace-nowrap">до {next.level} {next.left}%</span>}
                         </span>
                         <ChevronDown size={18} className="text-muted transition-transform group-open:rotate-180" aria-hidden />
                       </summary>
